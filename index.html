@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>ESC • Efficient Image Super-Resolution | ICCV 2025</title>
+    <link rel="icon" href="./grid.svg" />
+    <script type="module" crossorigin src="./assets/index-iHzD4fMv.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-XmuTHZXc.css">
+  </head>
+  <body id="top">
+    <a class="skip" href="#demo">Skip to comparison</a>
+    <header>
+      <a href="#top" class="brand" aria-label="ESC home"
+        ><img width="29" height="29" src="./grid.svg" alt="" />ESC</a
+      >
+      <nav>
+        <a href="#method">Method</a><a href="#results">Results</a
+        ><a href="#analysis">Analysis</a
+        ><a
+          class="paper"
+          target="_blank"
+          rel="noopener"
+          href="https://www.openaccess.thecvf.com/content/ICCV2025/papers/Lee_Emulating_Self-attention_with_Convolution_for_Efficient_Image_Super-Resolution_ICCV_2025_paper.pdf"
+          >Paper　↗</a
+        >
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <strong class="venue">ICCV 2025</strong>
+        <h1>
+          Emulating Self-attention with Convolution<br />
+          for Efficient Image Super-Resolution
+        </h1>
+        <div class="authors">
+          Dongheon Lee <i>·</i> Seokju Yun <i>·</i> Youngmin Ro
+        </div>
+        <div>Machine Intelligence Laboratory, University of Seoul, Korea</div>
+        <div class="credit">
+          Independent reproduction and analysis · Xi’an Jiaotong University
+        </div>
+        <div class="links">
+          <a id="pdf" target="_blank" rel="noopener">Paper PDF ↗</a
+          ><a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/dslisleedh/ESC"
+            >Official Code ↗</a
+          ><a href="#video"><i>▶</i> Video</a
+          ><a id="repro" href="#results">Reproduction</a>
+        </div>
+      </div>
+      <figure id="demo"></figure>
+      <section id="abstract">
+        <h2>Abstract</h2>
+        <p>
+          Self-attention helps super-resolution models recover fine detail by
+          connecting distant regions of an image. Computing these connections
+          repeatedly is expensive. Lee et al. observed that attention patterns
+          often recur across layers. Their model, ESC, replaces most attention
+          layers with convolutions that combine broad spatial context with
+          filters tailored to each image.
+        </p>
+        <p>
+          In this independent reproduction, we evaluate three ESC variants at
+          three scales on five benchmarks. We then test how much the
+          image-specific filters matter. At 4×, fixing the dynamic kernels in
+          all 25 layers lowered mean PSNR on Urban100. On B100, the 95%
+          confidence interval for the mean PSNR change included zero.
+        </p>
+      </section>
+      <section id="method">
+        <h2>Method Overview</h2>
+        <p>
+          Self-attention is costly to repeat. In SwinIR-light, Lee et al. found
+          that attention maps and output features often look similar across
+          layers. This observation shaped the design of ESC.
+        </p>
+        <figure id="motion"></figure>
+        <p>
+          Each ESC block retains one windowed self-attention layer. The authors
+          use Flash Attention to process 32 × 32 windows with less memory
+          overhead. Five ConvAttn modules then combine a shared 13×13 kernel
+          for spatial context with 3×3 kernels tailored to each image.
+        </p>
+        <figure id="architecture"></figure>
+        <figcaption>
+          <b>Figure 1.</b> ESC shares a large kernel across all five blocks.
+          Select ConvAttn to see how the input image shapes the smaller kernels.
+        </figcaption>
+      </section>
+      <section id="results">
+        <h2>Experimental Results</h2>
+        <p>
+          We evaluated the official pretrained models at 2×, 3× and 4× on Set5,
+          Set14, B100, Urban100 and Manga109. In
+          <span id="exact"></span> settings, our PSNR and SSIM values matched
+          the paper after rounding to the published precision.
+        </p>
+        <div id="bench"></div>
+      </section>
+      <section id="analysis">
+        <h2>Dynamic Kernel Analysis</h2>
+        <p>
+          Does adapting a kernel to each image improve reconstruction? We tested
+          ESC ×4 by replacing its dynamic kernels with averages from 19 separate
+          calibration images. Use the two controls to fix the first five layers,
+          the last twenty, or both groups.
+        </p>
+        <div id="study"></div>
+        <article>
+          <h3>What changed across datasets?</h3>
+          <p>
+            Fixing all 25 layers lowered mean PSNR by 0.0764 dB on Urban100. On
+            B100, the estimated drop was only 0.0040 dB, and the 95% confidence
+            interval included zero. The benefit of adapting kernels to each
+            image was clearer on Urban100.
+          </p>
+        </article>
+      </section>
+      <section id="video">
+        <h2>Video Presentation</h2>
+        <p>
+          Follow the reconstruction process and compare examples where fixing
+          the kernels helped or hurt.
+        </p>
+        <div id="player"></div>
+      </section>
+      <section id="citation">
+        <h2>BibTeX</h2>
+        <div class="citation">
+          <button data-copy>⧉  Copy</button>
+          <pre tabindex="0"></pre>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="end">
+        <img width="28" height="28" src="./grid.svg" alt="" />
+      </div>
+      <h3>An independent reproduction of ESC</h3>
+      <div class="credits">
+        <button data-copy>Copy BibTeX</button><i>/</i
+        ><button id="team">Project team</button><i>/</i
+        ><button id="thanks">Acknowledgements</button>
+      </div>
+      <small>Deep Learning Course Project　·　Xi’an Jiaotong University</small>
+      <a class="top" href="#top" aria-label="Back to top">↑</a>
+    </footer>
+    <dialog aria-labelledby="modal-name">
+      <button aria-label="Close" autofocus>×</button>
+      <h3 id="modal-name"></h3>
+      <div></div>
+    </dialog>
+    <div role="status" id="notice"></div>
+  </body>
+</html>
